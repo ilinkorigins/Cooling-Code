@@ -9,7 +9,7 @@ Project Status: Celestial Mode - Active
 ​1. Executive Summary
 
 ​The Celestial Thermal Engine is a world-first universal processing logic designed to solve the problem of hardware overheating during high-speed data tasks. 
-While traditional software forces a processor (like the Qualcomm® Snapdragon™ Octa-core) to work in long, sustained bursts, this engine uses Micro-Bursting to spread the workload into tiny, manageable pieces.
+While traditional software forces a processor to work in long, sustained bursts, this engine uses Micro-Bursting to spread the workload into tiny, manageable pieces.
 
 
 ​2. How the "Celestial" Logic Works
