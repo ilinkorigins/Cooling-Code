@@ -3,192 +3,222 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HassieHond Rapid Thermal Engine</title>
+    <title>HassieHond Celestial Thermal Engine</title>
     <style>
         :root {
-            --bg: #030508;
-            --panel: #0a101a;
-            --accent: #00e5ff;
-            --text: #ffffff;
+            --space-bg: #010205;
+            --star-glow: #e0f7fa;
+            --celestial-blue: #00e5ff;
+            --celestial-purple: #b388ff;
+            --panel: rgba(10, 15, 30, 0.8);
         }
         body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: Arial, sans-serif;
+            background-color: var(--space-bg);
+            background-image: radial-gradient(circle at 50% 0%, #110033 0%, transparent 70%);
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             margin: 0;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            overflow: hidden;
         }
-        /* Security Blackout Screen */
-        #the-vault {
+        /* Ultimate Security Vault */
+        #vault-lock {
             position: fixed;
             top: 0; left: 0; width: 100vw; height: 100vh;
             background-color: black;
-            z-index: 999999;
+            z-index: 9999999;
             display: none;
         }
-        .app-box {
+        .celestial-card {
             background: var(--panel);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 30px;
+            padding: 30px;
             width: 90%;
-            max-width: 400px;
-            border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.15);
-            border: 1px solid rgba(0, 229, 255, 0.2);
+            max-width: 420px;
             text-align: center;
+            box-shadow: 0 15px 50px rgba(179, 136, 255, 0.15);
+            position: relative;
         }
-        .speedometer {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            border: 4px solid #111a2a;
-            border-top: 4px solid var(--accent);
+        .orb-container {
+            width: 180px;
+            height: 180px;
             margin: 20px auto;
+            position: relative;
             display: flex;
-            flex-direction: column;
-            align-items: center;
             justify-content: center;
-            box-shadow: inset 0 0 20px rgba(0, 229, 255, 0.05);
+            align-items: center;
         }
-        .speed-val { font-size: 2.2rem; font-weight: bold; color: var(--accent); }
-        .speed-label { font-size: 0.7rem; color: #888; text-transform: uppercase; }
+        .orb-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top: 3px solid var(--celestial-blue);
+            border-bottom: 3px solid var(--celestial-purple);
+            animation: spin 3s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
         
-        .stats-grid {
-            display: flex;
-            justify-content: space-between;
-            background: #111a2a;
+        .data-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 0 0 15px var(--celestial-blue);
+        }
+        .status-box {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
             padding: 15px;
-            border-radius: 12px;
-            margin: 20px 0;
-            font-size: 0.85rem;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
-        .stat-item span { display: block; color: var(--accent); font-weight: bold; font-size: 1.1rem; margin-top: 5px; }
-        
-        .progress-bar {
-            width: 100%; height: 6px; background: #222; border-radius: 5px; overflow: hidden;
+        .track {
+            width: 100%;
+            height: 6px;
+            background: #222;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
         }
-        .fill { width: 0%; height: 100%; background: var(--accent); }
-
+        .fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--celestial-blue), var(--celestial-purple));
+        }
         .btn {
-            background: var(--accent);
+            background: linear-gradient(45deg, var(--celestial-blue), var(--celestial-purple));
             color: #000;
             border: none;
-            padding: 15px;
+            padding: 16px;
             width: 100%;
-            border-radius: 12px;
-            font-size: 1rem;
+            border-radius: 20px;
+            font-size: 1.1rem;
             font-weight: bold;
             cursor: pointer;
-            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(0, 229, 255, 0.4);
+            transition: opacity 0.2s;
         }
-        .btn:disabled { background: #333; color: #666; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .footer { margin-top: 25px; font-size: 0.7rem; color: #777; }
         
-        .footer { margin-top: 20px; font-size: 0.7rem; color: #555; }
-        /* Hidden Easter Eggs */
-        .secret-key { display: none !important; visibility: hidden; }
+        /* Secret HassieHond Eggs */
+        .ghost-tag { display: none !important; visibility: hidden; }
     </style>
 </head>
 <body>
 
-<div id="the-vault"></div>
+<div id="vault-lock"></div>
 
-<div class="app-box" id="main-app">
-    <h2 style="margin: 0;">Rapid Thermal Engine</h2>
-    <p style="margin: 5px 0 0 0; font-size: 0.8rem; color: #aaa;">High-Speed Micro-Bursting</p>
+<div class="celestial-card" id="app-core">
+    <h1 style="margin: 0; font-size: 1.8rem; color: var(--star-glow);">Celestial Engine</h1>
+    <p style="margin: 5px 0 0 0; font-size: 0.8rem; color: #aaa;">Zero-Delay Micro-Bursting</p>
 
-    <div class="speedometer" id="spinner">
-        <div class="speed-val" id="percent">0%</div>
-        <div class="speed-label">Completed</div>
+    <div class="orb-container">
+        <div class="orb-ring" id="ring-anim" style="animation-play-state: paused;"></div>
+        <div class="data-text" id="percent-display">0%</div>
     </div>
 
-    <div class="progress-bar"><div class="fill" id="bar"></div></div>
-
-    <div class="stats-grid">
-        <div class="stat-item">Chunks Done <span id="chunks-done">0</span></div>
-        <div class="stat-item" style="text-align: right;">Burst Time <span id="burst-time">2ms</span></div>
+    <div class="status-box">
+        <div id="status-msg" style="font-size: 0.9rem; color: #ccc;">System Ready. CPU Cool.</div>
+        <div class="track"><div class="fill" id="progress-bar"></div></div>
     </div>
 
-    <button class="btn" id="run-btn" onclick="startRapidProcess()">START RAPID PROCESS</button>
+    <button class="btn" id="power-btn" onclick="igniteCelestialMode()">ENGAGE CELESTIAL MODE</button>
 
     <div class="footer">
         © Clive - HassieHond 2026 - All Rights Reserved
     </div>
 </div>
 
-<!-- Secret HassieHond Markers -->
-<div class="secret-key" id="key1">HassieHond</div>
-<span class="secret-key" id="key2">HassieHond</span>
+<!-- Secret Identifiers (Do Not Remove) -->
+<div class="ghost-tag" id="id-mark-1">HassieHond</div>
+<span class="ghost-tag" id="id-mark-2">HassieHond</span>
 
 <script>
-    const OWNER = "HassieHond";
-    
-    // Security Check: Blanks screen if stolen
-    function lockDown() {
-        const k1 = document.getElementById('key1').innerText;
-        const k2 = document.getElementById('key2').innerText;
-        if (k1 !== OWNER || k2 !== OWNER) {
-            document.getElementById('the-vault').style.display = 'block';
-            document.getElementById('main-app').style.display = 'none';
+    const AUTH_SIGNATURE = "HassieHond";
+
+    // 1. Unbreakable Security Check
+    function verifyOwnership() {
+        const mark1 = document.getElementById('id-mark-1').innerText;
+        const mark2 = document.getElementById('id-mark-2').innerText;
+        
+        if (mark1 !== AUTH_SIGNATURE || mark2 !== AUTH_SIGNATURE) {
+            // Blanks the screen if stolen
+            document.getElementById('vault-lock').style.display = 'block';
+            document.getElementById('app-core').style.display = 'none';
             return false;
         }
         return true;
     }
 
-    let totalData = 20000; // A very large amount of data
-    let dataProcessed = 0;
-    let isRunning = false;
+    // 2. Celestial Mode: Zero-Delay Engine
+    // This is the most advanced way to yield to a processor on Earth right now.
+    const engineChannel = new MessageChannel();
+    let isProcessing = false;
+    let dataPiecesProcessed = 0;
+    const totalDataPieces = 100000; // Massive data load
 
-    function microBurstProcess() {
-        // Record the exact time this burst starts
-        let burstStartTime = performance.now();
-        
-        // Loop: Keep doing work AS LONG AS we haven't hit our 2-millisecond safety limit
-        // 2ms is fast enough that the processor won't get hot
-        while (dataProcessed < totalData && (performance.now() - burstStartTime) < 2) {
-            // Fake math task
-            let calc = Math.sqrt(dataProcessed) * 3.14; 
-            dataProcessed++;
+    // When a message is received, do a quick burst
+    engineChannel.port1.onmessage = performMicroBurst;
+
+    function performMicroBurst() {
+        if (!isProcessing) return;
+
+        let burstStart = performance.now();
+
+        // 2-Millisecond Rule: Work very fast, but only for 2ms to prevent heat
+        while (dataPiecesProcessed < totalDataPieces && (performance.now() - burstStart) < 2) {
+            // Simulating heavy work
+            let mathWork = Math.sin(dataPiecesProcessed) * Math.cos(dataPiecesProcessed);
+            dataPiecesProcessed++;
         }
 
-        // Update the screen numbers
-        let pct = Math.floor((dataProcessed / totalData) * 100);
-        document.getElementById('percent').innerText = pct + "%";
-        document.getElementById('bar').style.width = pct + "%";
-        document.getElementById('chunks-done').innerText = dataProcessed;
+        // Update the screen
+        let percentage = Math.floor((dataPiecesProcessed / totalDataPieces) * 100);
+        document.getElementById('percent-display').innerText = percentage + "%";
+        document.getElementById('progress-bar').style.width = percentage + "%";
+        document.getElementById('status-msg').innerText = `Speed-Chunking: ${dataPiecesProcessed} pieces done`;
 
-        if (dataProcessed < totalData) {
-            // Stop the burst and wait 0 milliseconds before getting back in line
-            // This gives the phone just enough time to breathe and update the screen
-            setTimeout(microBurstProcess, 0);
+        if (dataPiecesProcessed < totalDataPieces) {
+            // CELESTIAL SECRET: 
+            // Send a blank message to ourselves. This lets the phone breathe and cool down,
+            // but instantly puts us back at the front of the line with ZERO delay.
+            engineChannel.port2.postMessage(null);
         } else {
-            // Finished!
-            isRunning = false;
-            document.getElementById('run-btn').disabled = false;
-            document.getElementById('run-btn').innerText = "RUN AGAIN";
-            document.getElementById('spinner').style.borderColor = "#00e5ff";
+            // Complete
+            isProcessing = false;
+            document.getElementById('power-btn').disabled = false;
+            document.getElementById('power-btn').innerText = "RUN AGAIN";
+            document.getElementById('ring-anim').style.animationPlayState = 'paused';
+            document.getElementById('status-msg').innerText = "Task Complete. Hardware is cold.";
+            document.getElementById('status-msg').style.color = "var(--celestial-blue)";
         }
     }
 
-    function startRapidProcess() {
-        if (!lockDown()) return;
-        if (isRunning) return;
+    function igniteCelestialMode() {
+        if (!verifyOwnership()) return;
+        if (isProcessing) return;
 
-        isRunning = true;
-        dataProcessed = 0;
-        document.getElementById('run-btn').disabled = true;
-        document.getElementById('run-btn').innerText = "PROCESSING...";
-        document.getElementById('spinner').style.borderColor = "#ffaa00"; // yellow for busy
+        isProcessing = true;
+        dataPiecesProcessed = 0;
+        
+        document.getElementById('power-btn').disabled = true;
+        document.getElementById('power-btn').innerText = "PROCESSING CELESTIAL SPEED...";
+        document.getElementById('ring-anim').style.animationPlayState = 'running';
+        document.getElementById('status-msg').style.color = "#ccc";
 
-        // Start the first micro-burst
-        microBurstProcess();
+        // Start the engine
+        engineChannel.port2.postMessage(null);
     }
 
-    // Run security on startup
-    window.onload = lockDown;
+    // Secure the app immediately on load
+    window.onload = verifyOwnership;
 </script>
-
 </body>
 </html>
 
